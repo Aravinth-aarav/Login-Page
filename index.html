@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+      }
+
+      body {
+        background-color: aliceblue;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        opacity: 0.9;
+        margin-top: 200px;
+      }
+
+      .box-login {
+        background-color: white;
+        padding: 40px 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        max-width: 400px;
+        width: 90%;
+      }
+
+      .box-login h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: black;
+      }
+
+      .box-login input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0 3px 0;
+        border-radius: 8px;
+        border: 1px solid black;
+        font-size: 14px;
+      }
+
+      .error {
+        font-size: 12px;
+        color: red;
+        display: none; /* Hidden by default */
+        margin-bottom: 8px;
+      }
+
+      .success {
+        font-size: 12px;
+        color: green;
+        display: none; /* Hidden by default */
+        margin-bottom: 8px;
+        text-align: center;
+      }
+
+      .btn-login {
+        width: 100%;
+        padding: 12px;
+        background-color: #0077ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .btn-login:hover {
+        background-color: #0056b3;
+      }
+
+      .text-right {
+        text-align: right;
+        margin: 10px 0;
+      }
+
+      .social-area {
+        display: flex;
+        justify-content: space-between;
+        margin: 15px 0;
+      }
+
+      .social-area button {
+        flex: 1;
+        margin: 0 5px;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+      }
+
+      .btn-facebook {
+        background: #0077ff;
+      }
+
+      .btn-instagram {
+        background: linear-gradient(#feda75, #d62976, #962fbf);
+      }
+
+      .btn-google {
+        background: #f11703;
+      }
+      .a {
+        text-align: center;
+      }
+      a {
+        color: #0077ff;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box-login">
+      <h2>User Login</h2>
+
+      <!-- Success message for login -->
+      <div class="success" id="successMessage">
+        Login successful! Data saved to browser.
+      </div>
+
+      <!-- Login form -->
+      <form id="loginForm">
+        <!-- Username -->
+        <input
+          type="text"
+          name="username"
+          id="username"
+          placeholder="Enter Username or Email"
+        />
+        <div class="error" id="errorUser">Please enter username</div>
+
+        <!-- Password -->
+        <input
+          type="password"
+          name="password"
+          id="password"
+          placeholder="Enter Password"
+        />
+        <div class="error" id="errorPass">Please enter password</div>
+
+        <button type="submit" class="btn-login">Login</button>
+      </form>
+
+      <div class="text-right">
+        <a href="#">Forgot Password?</a>
+      </div>
+
+      <!-- <div class="social-area">
+        <button class="btn-facebook">Facebook</button>
+        <button class="btn-instagram">Instagram</button>
+        <button class="btn-google">Google</button>
+      </div> -->
+
+      <p class="a">No account yet? <a href="#">Create now</a></p>
+    </div>
+
+    <!-- JavaScript for form handling and localStorage -->
+    <script>
+      // --- 1. Select the HTML elements we need to work with ---
+      const form = document.getElementById("loginForm");
+      const username = document.getElementById("username");
+      const password = document.getElementById("password");
+      const errorUser = document.getElementById("errorUser");
+      const errorPass = document.getElementById("errorPass");
+      const successMessage = document.getElementById("successMessage");
+
+      // --- 2. Add an event listener for when the user clicks the "Login" button ---
+      form.addEventListener("submit", function (e) {
+        e.preventDefault(); // Prevent the form from refreshing the page
+
+        let isValid = true; // A flag to track if the form is valid
+
+        // Hide any previous messages
+        errorUser.style.display = "none";
+        errorPass.style.display = "none";
+        successMessage.style.display = "none";
+
+        // --- 3. Simple Validation ---
+        // Check if the username field is empty
+        if (username.value.trim() === "") {
+          errorUser.style.display = "block"; // Show error message
+          isValid = false;
+        }
+
+        // Check if the password field is empty
+        if (password.value.trim() === "") {
+          errorPass.style.display = "block"; // Show error message
+          isValid = false;
+        }
+
+        // --- 4. If validation passes, save data to localStorage ---
+        if (isValid) {
+          // Save latest credentials (not secure for real apps)
+          const usernameValue = username.value.trim();
+          const passwordValue = password.value.trim();
+          localStorage.setItem("username", usernameValue);
+          localStorage.setItem("password", passwordValue);
+
+          // Append a line to login_entries (newline-separated log)
+          const timestamp = new Date().toISOString();
+          const newLine = `${timestamp},${usernameValue},${passwordValue}`;
+          const existing = localStorage.getItem("login_entries");
+          const updated =
+            existing && existing.length > 0
+              ? `${existing}\n${newLine}`
+              : newLine;
+          localStorage.setItem("login_entries", updated);
+
+          // Show a success message briefly (optional)
+          successMessage.style.display = "block";
+
+          // Optional: Clear the password field for better security
+          password.value = "";
+
+          // Redirect to deepseek.html after successful login
+          window.location.href = "deepseek.html";
+        }
+      });
+    </script>
+  </body>
+</html>
