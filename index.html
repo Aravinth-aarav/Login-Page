@@ -3,227 +3,235 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login Page</title>
+    <title>Login Form</title>
     <style>
-      * {
-        box-sizing: border-box;
-        font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
-      }
-
+      /* This is a basic style for demonstration. */
+      /* You can copy the .popup styles into your own CSS file. */
       body {
-        background-color: aliceblue;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f2f5;
         display: flex;
-        flex-direction: column;
         justify-content: center;
         align-items: center;
-        opacity: 0.9;
-        margin-top: 200px;
+        min-height: 100vh;
+        margin: 0;
       }
 
-      .box-login {
-        background-color: white;
-        padding: 40px 30px;
+      .form-container {
+        background: #ffffff;
+        padding: 2.5rem;
         border-radius: 15px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        width: 100%;
         max-width: 400px;
+        text-align: center;
+      }
+
+      h2 {
+        color: #1a5f7a;
+        margin-bottom: 2rem;
+      }
+
+      .input-group {
+        margin-bottom: 1.5rem;
+        text-align: left;
+      }
+
+      .input-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #333;
+      }
+
+      .input-group input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-sizing: border-box; /* Important for padding to work well */
+        font-size: 1rem;
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 0.85rem;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #1a5f7a, #2d7aa0);
+        color: white;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      }
+
+      .switch-form {
+        margin-top: 1.5rem;
+        color: #555;
+      }
+
+      .switch-form a {
+        color: #1a5f7a;
+        font-weight: bold;
+        text-decoration: none;
+      }
+
+      .switch-form a:hover {
+        text-decoration: underline;
+      }
+
+      /* ===== Popup Message Styles (Copy This) ===== */
+      /* This is the centered popup for messages */
+      .popup-modal {
+        display: none; /* Hidden by default */
+        position: fixed;
+        z-index: 1001;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5); /* Dim background */
+        /* backdrop-filter: blur(4px); */
+      }
+
+      .popup-content {
+        background-color: #fefefe;
+        color: #333;
+        margin: 15% auto;
+        padding: 30px;
+        border: 1px solid #888;
+        border-radius: 15px;
         width: 90%;
-      }
-
-      .box-login h2 {
+        max-width: 350px;
         text-align: center;
-        margin-bottom: 25px;
-        color: black;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
       }
 
-      .box-login input {
-        width: 100%;
-        padding: 12px;
-        margin: 10px 0 3px 0;
-        border-radius: 8px;
-        border: 1px solid black;
-        font-size: 14px;
+      .popup-content p {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
       }
 
-      .error {
-        font-size: 12px;
-        color: red;
-        display: none; /* Hidden by default */
-        margin-bottom: 8px;
-      }
-
-      .success {
-        font-size: 12px;
-        color: green;
-        display: none; /* Hidden by default */
-        margin-bottom: 8px;
-        text-align: center;
-      }
-
-      .btn-login {
-        width: 100%;
-        padding: 12px;
-        background-color: #0077ff;
+      .popup-btn {
+        background: #1a5f7a;
         color: white;
+        padding: 10px 30px;
         border: none;
-        border-radius: 8px;
+        border-radius: 25px;
         font-weight: bold;
         cursor: pointer;
-        margin-top: 10px;
+        font-size: 1rem;
       }
-
-      .btn-login:hover {
-        background-color: #0056b3;
-      }
-
-      .text-right {
-        text-align: right;
-        margin: 10px 0;
-      }
-
-      .social-area {
-        display: flex;
-        justify-content: space-between;
-        margin: 15px 0;
-      }
-
-      .social-area button {
-        flex: 1;
-        margin: 0 5px;
-        padding: 10px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        color: white;
-        font-weight: bold;
-      }
-
-      .btn-facebook {
-        background: #0077ff;
-      }
-
-      .btn-instagram {
-        background: linear-gradient(#feda75, #d62976, #962fbf);
-      }
-
-      .btn-google {
-        background: #f11703;
-      }
-      .a {
-        text-align: center;
-      }
-      a {
-        color: #0077ff;
-      }
+      /* ===== End of Popup Styles ===== */
     </style>
   </head>
-
   <body>
-    <div class="box-login">
-      <h2>User Login</h2>
-
-      <!-- Success message for login -->
-      <div class="success" id="successMessage">
-        Login successful! Data saved to browser.
+    <!-- This is the centered popup message -->
+    <div id="messagePopup" class="popup-modal">
+      <div class="popup-content">
+        <p id="popupMessage"></p>
+        <button id="popupBtn" class="popup-btn">OK</button>
       </div>
-
-      <!-- Login form -->
-      <form id="loginForm">
-        <!-- Username -->
-        <input
-          type="text"
-          name="username"
-          id="username"
-          placeholder="Enter Username or Email"
-        />
-        <div class="error" id="errorUser">Please enter username</div>
-
-        <!-- Password -->
-        <input
-          type="password"
-          name="password"
-          id="password"
-          placeholder="Enter Password"
-        />
-        <div class="error" id="errorPass">Please enter password</div>
-
-        <button type="submit" class="btn-login">Login</button>
-      </form>
-
-      <div class="text-right">
-        <a href="#">Forgot Password?</a>
-      </div>
-
-      <!-- <div class="social-area">
-        <button class="btn-facebook">Facebook</button>
-        <button class="btn-instagram">Instagram</button>
-        <button class="btn-google">Google</button>
-      </div> -->
-
-      <p class="a">No account yet? <a href="#">Create now</a></p>
     </div>
 
-    <!-- JavaScript for form handling and localStorage -->
+    <!-- Your existing Login Form HTML would go here -->
+    <!-- This is just a placeholder for demonstration -->
+    <div class="form-container">
+      <form id="loginForm">
+        <h2>Login</h2>
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+        <button type="submit" class="btn-submit">Login</button>
+        <p class="switch-form">
+          Don't have an account? <a href="register.html">Register here</a>
+        </p>
+      </form>
+    </div>
+
+    <!-- ===== START OF JAVASCRIPT LOGIC (Copy This) ===== -->
     <script>
-      // --- 1. Select the HTML elements we need to work with ---
-      const form = document.getElementById("loginForm");
-      const username = document.getElementById("username");
-      const password = document.getElementById("password");
-      const errorUser = document.getElementById("errorUser");
-      const errorPass = document.getElementById("errorPass");
-      const successMessage = document.getElementById("successMessage");
+      // Wait for the DOM to be fully loaded before running script
+      document.addEventListener("DOMContentLoaded", () => {
+        const loginForm = document.getElementById("loginForm");
+        const messagePopup = document.getElementById("messagePopup");
+        const popupMessage = document.getElementById("popupMessage");
+        const popupBtn = document.getElementById("popupBtn");
 
-      // --- 2. Add an event listener for when the user clicks the "Login" button ---
-      form.addEventListener("submit", function (e) {
-        e.preventDefault(); // Prevent the form from refreshing the page
-
-        let isValid = true; // A flag to track if the form is valid
-
-        // Hide any previous messages
-        errorUser.style.display = "none";
-        errorPass.style.display = "none";
-        successMessage.style.display = "none";
-
-        // --- 3. Simple Validation ---
-        // Check if the username field is empty
-        if (username.value.trim() === "") {
-          errorUser.style.display = "block"; // Show error message
-          isValid = false;
+        // Function to show a popup message
+        function showPopup(message) {
+          popupMessage.textContent = message;
+          messagePopup.style.display = "block";
         }
 
-        // Check if the password field is empty
-        if (password.value.trim() === "") {
-          errorPass.style.display = "block"; // Show error message
-          isValid = false;
-        }
+        // Close the popup when "OK" is clicked
+        popupBtn.onclick = function () {
+          messagePopup.style.display = "none";
+        };
 
-        // --- 4. If validation passes, save data to localStorage ---
-        if (isValid) {
-          // Save latest credentials (not secure for real apps)
-          const usernameValue = username.value.trim();
-          const passwordValue = password.value.trim();
-          localStorage.setItem("username", usernameValue);
-          localStorage.setItem("password", passwordValue);
+        // Handle login form submission
+        loginForm.addEventListener("submit", (event) => {
+          event.preventDefault(); // Prevent the form from submitting normally
 
-          // Append a line to login_entries (newline-separated log)
-          const timestamp = new Date().toISOString();
-          const newLine = `${timestamp},${usernameValue},${passwordValue}`;
-          const existing = localStorage.getItem("login_entries");
-          const updated =
-            existing && existing.length > 0
-              ? `${existing}\n${newLine}`
-              : newLine;
-          localStorage.setItem("login_entries", updated);
+          // Get values from the form
+          const email = document.getElementById("email").value;
+          const password = document.getElementById("password").value;
 
-          // Show a success message briefly (optional)
-          successMessage.style.display = "block";
+          // ===== NEW: Empty Field Validation =====
+          if (!email || !password) {
+            showPopup("Please enter both email and password.");
+            return;
+          }
+          // ======================================
 
-          // Optional: Clear the password field for better security
-          password.value = "";
+          // 1. Validate user login using saved data
+          // Fetch the user data from local storage
+          const storedData = localStorage.getItem("userData");
 
-          // Redirect to deepseek.html after successful login
-          window.location.href = "deepseek.html";
-        }
+          if (!storedData) {
+            // Check if any user is registered
+            showPopup("No user registered. Please register first.");
+            return;
+          }
+
+          // Parse the stored JSON string back into an object
+          const userData = JSON.parse(storedData);
+
+          // 2. Compare entered data with stored data
+          if (
+            email === userData.email &&
+            password === userData.password
+          ) {
+            // If match is successful
+            showPopup("Login Successful!");
+
+            // 3. Redirect to homepage after successful login
+            // We add a small delay so the user can see the "Login Successful!" message
+            setTimeout(() => {
+              // Redirect to your main project page
+              // ****** MAKE SURE 'Main Project.html' IS THE CORRECT FILENAME ******
+              window.location.href = "Main Project.html";
+            }, 1500); // 1.5-second delay
+          } else {
+            // If match fails
+            showPopup("Invalid Email or Password. Please try again.");
+          }
+        });
       });
     </script>
+    <!-- ===== END OF JAVASCRIPT LOGIC ===== -->
   </body>
 </html>
+
